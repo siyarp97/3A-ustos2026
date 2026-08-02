@@ -1,0 +1,14 @@
+{
+  "name": "İrem & Biz — 5 Yıl",
+  "short_name": "5 Yılımız",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf3ec",
+  "theme_color": "#b5555c",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

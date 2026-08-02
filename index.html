@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>İrem & Biz — 5 Yıl</title>
+<meta name="description" content="Beş yılımızın hikayesi.">
+
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#b5555c">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#faf3ec;
+    --cream-deep:#f1e2d3;
+    --ink:#3a2e2b;
+    --ink-soft:#7a6a63;
+    --rose:#b5555c;
+    --rose-deep:#8f3f45;
+    --gold:#c9a15a;
+    --line: rgba(58,46,43,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  #app{
+    position:relative;
+    width:100%;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:center;
+    padding: max(28px, env(safe-area-inset-top)) 22px max(28px, env(safe-area-inset-bottom));
+  }
+  .scene{
+    width:100%;
+    max-width:480px;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    text-align:center;
+    position:relative;
+  }
+
+  /* ---------- floating hearts bg ---------- */
+  #hearts-bg{
+    position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;
+  }
+  #hearts-bg span{
+    position:absolute;
+    bottom:-40px;
+    font-size: 18px;
+    color: var(--rose);
+    opacity:0.16;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.18; }
+    90%{ opacity:0.14; }
+    100%{ transform: translateY(-115vh) translateX(var(--drift,20px)) rotate(25deg); opacity:0; }
+  }
+
+  /* ---------- progress dots ---------- */
+  #progress{
+    position:fixed;
+    top: max(18px, env(safe-area-inset-top));
+    left:0; right:0;
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    z-index:5;
+  }
+  #progress .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--line);
+    transition: all .4s ease;
+  }
+  #progress .dot.done{ background: var(--gold); }
+  #progress .dot.active{ background: var(--rose); width:18px; border-radius:4px; }
+
+  /* ---------- typography ---------- */
+  .eyebrow{
+    font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+    color: var(--ink-soft); margin-bottom:10px; font-weight:500;
+  }
+  .year-mark{
+    position:absolute;
+    top:-6px; left:50%; transform:translateX(-50%);
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(64px, 22vw, 108px);
+    color: var(--rose);
+    opacity:0.14;
+    font-weight:600;
+    z-index:-1;
+    white-space:nowrap;
+    pointer-events:none;
+  }
+  h1, h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    margin:0 0 16px;
+    color: var(--rose-deep);
+  }
+  h1{ font-size: clamp(38px, 10vw, 54px); line-height:1.1; }
+  h2{ font-size: clamp(28px, 8vw, 36px); line-height:1.15; }
+  p.story{
+    font-size:16px; line-height:1.65; color: var(--ink);
+    margin: 0 0 28px;
+    font-weight:400;
+  }
+  p.sub{
+    font-size:15px; color: var(--ink-soft); margin: 4px 0 34px; line-height:1.6;
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    font-family:'Inter', sans-serif;
+    font-size:15px; font-weight:500;
+    padding:15px 34px;
+    border-radius:999px;
+    background: var(--rose);
+    color:#fff;
+    letter-spacing:0.02em;
+    transition: transform .25s ease, opacity .25s ease, background .25s ease;
+    box-shadow: 0 10px 24px -10px rgba(181,85,92,0.55);
+    align-self:center;
+  }
+  .btn:active{ transform: scale(0.96); }
+  .btn.ghost{
+    background:transparent; color:var(--ink-soft);
+    box-shadow:none; font-size:13px; padding:10px 18px; text-decoration:underline;
+    text-underline-offset:4px;
+  }
+  .btn[disabled]{
+    opacity:0.32; pointer-events:none; box-shadow:none;
+  }
+
+  /* ---------- options ---------- */
+  .question{
+    font-size:15px; font-weight:500; color:var(--ink);
+    margin: 6px 0 16px;
+  }
+  .options{
+    display:flex; flex-direction:column; gap:10px;
+    width:100%; margin-bottom:30px;
+  }
+  .option{
+    appearance:none; width:100%; text-align:left;
+    font-family:'Inter', sans-serif; font-size:15px; color:var(--ink);
+    background:#fff; border:1.5px solid var(--line);
+    border-radius:14px; padding:14px 18px; cursor:pointer;
+    transition: border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .option:active{ transform: scale(0.99); }
+  .option.selected{
+    border-color: var(--rose);
+    background: linear-gradient(0deg, rgba(181,85,92,0.06), rgba(181,85,92,0.06)), #fff;
+    color: var(--rose-deep);
+    font-weight:500;
+  }
+
+  /* ---------- landing ---------- */
+  .landing-heart{
+    width:56px; height:56px; margin-bottom:22px; opacity:0.85;
+    align-self:center;
+  }
+
+  /* ---------- final photo ---------- */
+  .photo-wrap{
+    width:200px; height:200px; border-radius:50%;
+    align-self:center;
+    margin: 6px 0 26px;
+    overflow:hidden;
+    border: 3px solid #fff;
+    box-shadow: 0 18px 40px -14px rgba(143,63,69,0.45);
+    background: linear-gradient(135deg, var(--cream-deep), var(--rose));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .photo-wrap img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-wrap .fallback{ font-size:44px; }
+
+  #confetti-canvas{ position:fixed; inset:0; z-index:20; pointer-events:none; }
+
+  footer.hint{
+    position:fixed; bottom:max(14px, env(safe-area-inset-bottom)); left:0; right:0;
+    text-align:center; font-size:11px; color:var(--ink-soft); opacity:0.5; letter-spacing:0.04em;
+  }
+</style>
+</head>
+<body>
+
+<div id="hearts-bg"></div>
+<div id="progress"></div>
+<main id="app"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* =========================================================
+   İÇERİK — burayı düzenleyerek bölüm ekleyip çıkarabilirsin.
+   Her chapter: year, date, title, story, question, options.
+   options seçilmeden "İleri" butonu aktif olmaz.
+   ========================================================= */
+const NAMES = { her: "İrem" };
+
+const TIMELINE = [
+  {
+    year: "2022", date: "Haziran", title: "Başlangıç",
+    story: "6411 Sokak’taki bizde bir akşamüstü… Selime ve Ali seninle tanışmamı sağladı. O gün orada, farkında bile olmadan, hayatımın geri kalanına olan parçamla (balküpümle) tanıştım.",
+    question: "Sen nasıl hatırlıyorsun o günü çiçeğim?",
+    options: ["Çok net hatırlıyorum", "Hissini hatırlıyorum, detayları değil", "Sen anlat, ben dinliyorum"]
+  },
+  {
+    year: "2022", date: "Temmuz", title: "Aç Köpek’te Bir Akşam",
+    story: "Arkadaşlarla Aç Köpek’te oturduk. Selime'nin mezuniyet günüydü, elbisenle beraber sana bayılmıştım. Ama sen hiç pas vermedin, ee göçmenden kız almak zor zaten..",
+    question: "Her şeyin böyle olabileceğini tahmin edebilir miydin?",
+    options: ["Hayır tabii ki!", "Tavşanlar sadece havuç bilir.", "Bilmem o kadar etkileyici değildin."]
+  },
+  {
+    year: "2022", date: "Temmuz sonu", title: "İrem’i Tanıyalım Günü",
+    story: "Yine Aç Köpek’teydik ama bu sefer farklıydı. Kendimize özel bir gün ayırdık: “İrem’i Tanıyalım Günü”. Belki de her şey gerçekten o gün başladı.",
+    question: "O günü tek kelimeyle anlat desem küpükom?",
+    options: ["Heyecan", "Merak", "Umut"]
+  },
+  {
+    year: "2022", date: "3 Ağustos", title: "Artık Biz", special: true,
+    story: "Ve sonra o gün geldi. 3 Ağustos 2022. Artık “ben” değildik — “biz” olduk.",
+    question: "Bu günü her yıl kutlamaya devam edecek miyiz?",
+    options: ["Her yıl, hep", "Ölene kadar", "Bugün de kutluyoruz zaten ✨"]
+  },
+  {
+    year: "2023", date: "", title: "Yol Arkadaşlığı",
+    story: "2023’te tatillere çıktık, beraber çalıştık, gezdik çok güzeldi her gün gibi.. Ben Oysho’da çalışıyordum, sen kendi hayatını kuruyordun. Ama nerede olursak olalım, hep Buca’da o küçük evimizde buluşup vakit geçirdik.",
+    question: "O yıldan aklında en çok ne kaldı?",
+    options: ["Tatillerimiz", "Buca’daki akşamlar", "Sadece yan yana olmak"]
+  },
+  {
+    year: "2024", date: "", title: "Yusuf Tekin Yılı",
+    story: "2024’te sen KPSS’ye başladın, üstüne bir de Mega Eğitim Kurumu’nda çalıştın. Aynı anda hem çalışmak hem sınava hazırlanmak hiç kolay değildi ama yıldızımdın tozu kalbimde saklı..",
+    question: "O dönem seni ayakta tutan neydi?",
+    options: ["Hedefim", "Ailem ve sen", "İnadım 😄"]
+  },
+  {
+    year: "2025", date: "", title: "Ozbi Yılı",
+    story: "Gittiğimiz Ozbi konseri ve güzel olan her şey.. O gün her gün gibi anlamlıydı ve hala hatırımda. Yıldız tozumu istedin ve. ",
+    question: "O günün sonunda hissettiklerini tek kelimeyle özetlesen ne olurdu?",
+    options: ["Mutluluk", "Aşk", "Heyecan"]
+  },
+  {
+    year: "2026", date: "", title: "Aileler Tanıştı",
+    story: "2026’da ailelerimiz tanıştı. Ve birlikte karar verdik: 5 Eylül’de nişanlanıyoruz.",
+    question: "Hazır mısın?",
+    options: ["Hazırım", "Çok heyecanlıyım", "Seninle her şeye hazırım"]
+  }
+];
+
+const FINAL = {
+  title: "5 Yıl.",
+  text: "Bir sokak, bir akşam yemeği, bir “İrem’i Tanıyalım Günü”, sayısız Buca akşamı, iki emek dolu yıl ve şimdi birbirini tanıyan aileler… Hepsi seninle anlamlı oldu. İyi ki 3 Ağustos 2022’de biz olduk. 5 Eylül’e çok az kaldı. 5.yılımız kutlu olsun sevgilim. Seni her zaman seveceğim ve benimle böyle bir yolculukta olduğun için teşekkür ederim. Seni seviyorum, iyi ki varsın.",
+  photo: "images/final.jpg"
+};
+
+/* ========================================================= */
+
+let state = { screen: "landing", chapter: 0, selected: null };
+
+const app = document.getElementById("app");
+const progressEl = document.getElementById("progress");
+
+function buildHearts(){
+  const bg = document.getElementById("hearts-bg");
+  const glyphs = ["♥","❤","♡"];
+  for(let i=0;i<14;i++){
+    const s = document.createElement("span");
+    s.textContent = glyphs[i % glyphs.length];
+    s.style.left = Math.random()*100 + "%";
+    s.style.fontSize = (12 + Math.random()*16) + "px";
+    s.style.setProperty("--drift", (Math.random()*60-30) + "px");
+    s.style.animationDuration = (10 + Math.random()*10) + "s";
+    s.style.animationDelay = (Math.random()*10) + "s";
+    bg.appendChild(s);
+  }
+}
+
+function renderProgress(){
+  progressEl.innerHTML = "";
+  if(state.screen !== "chapter"){ progressEl.style.opacity = 0; return; }
+  progressEl.style.opacity = 1;
+  TIMELINE.forEach((_, i) => {
+    const d = document.createElement("div");
+    d.className = "dot" + (i === state.chapter ? " active" : i < state.chapter ? " done" : "");
+    progressEl.appendChild(d);
+  });
+}
+
+function sceneEl(){
+  const el = document.createElement("div");
+  el.className = "scene";
+  return el;
+}
+
+function renderLanding(){
+  const el = sceneEl();
+  el.innerHTML = `
+    <svg class="landing-heart" viewBox="0 0 24 24" fill="none">
+      <path d="M12 21s-7.5-4.7-10-9.1C.4 8.6 2 5 5.6 5c2 0 3.5 1.1 4.4 2.6C10.9 6.1 12.4 5 14.4 5 18 5 19.6 8.6 22 11.9 19.5 16.3 12 21 12 21z" fill="#b5555c"/>
+    </svg>
+    <div class="eyebrow">${NAMES.her} için</div>
+    <h1>5 Yılımız</h1>
+    <p class="sub">Küçük bir yolculuk hazırladım. Her durakta bana bir şey söyle, sonrasını birlikte açalım.</p>
+    <button class="btn" id="start-btn">Başlayalım</button>
+  `;
+  app.appendChild(el);
+  el.querySelector("#start-btn").addEventListener("click", () => goTo({ screen: "chapter", chapter: 0, selected: null }));
+}
+
+function renderChapter(){
+  const c = TIMELINE[state.chapter];
+  const el = sceneEl();
+  const dateLabel = [c.year, c.date].filter(Boolean).join(" · ");
+  el.innerHTML = `
+    <div class="year-mark">${c.year}</div>
+    <div class="eyebrow">${dateLabel}</div>
+    <h2>${c.title}</h2>
+    <p class="story">${c.story}</p>
+    <div class="question">${c.question}</div>
+    <div class="options">
+      ${c.options.map((o, i) => `<button class="option" data-i="${i}">${o}</button>`).join("")}
+    </div>
+    <button class="btn" id="next-btn" disabled>${state.chapter === TIMELINE.length - 1 ? "Devam Et" : "İleri"}</button>
+  `;
+  app.appendChild(el);
+
+  const options = el.querySelectorAll(".option");
+  const nextBtn = el.querySelector("#next-btn");
+  options.forEach(btn => {
+    btn.addEventListener("click", () => {
+      options.forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      nextBtn.disabled = false;
+    });
+  });
+  nextBtn.addEventListener("click", () => {
+    if(state.chapter < TIMELINE.length - 1){
+      goTo({ screen: "chapter", chapter: state.chapter + 1, selected: null });
+    } else {
+      goTo({ screen: "final" });
+    }
+  });
+}
+
+function renderFinal(){
+  const el = sceneEl();
+  el.innerHTML = `
+    <div class="eyebrow">Bugün</div>
+    <h1>${FINAL.title}</h1>
+    <div class="photo-wrap" id="photo-wrap">
+      <span class="fallback">💛</span>
+    </div>
+    <p class="story">${FINAL.text}</p>
+    <button class="btn ghost" id="restart-btn">Baştan izle</button>
+  `;
+  app.appendChild(el);
+
+  const wrap = el.querySelector("#photo-wrap");
+  const img = new Image();
+  img.onload = () => { wrap.innerHTML = ""; wrap.appendChild(img); };
+  img.onerror = () => {}; // fallback kalbi kalır
+  img.src = FINAL.photo;
+  img.alt = "Biz";
+
+  el.querySelector("#restart-btn").addEventListener("click", () => {
+    goTo({ screen: "landing" });
+  });
+
+  launchConfetti();
+}
+
+function render(){
+  app.innerHTML = "";
+  renderProgress();
+  if(state.screen === "landing") renderLanding();
+  else if(state.screen === "chapter") renderChapter();
+  else if(state.screen === "final") renderFinal();
+
+  const scene = app.querySelector(".scene");
+  if(scene && window.gsap){
+    gsap.fromTo(scene, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" });
+    const kids = scene.querySelectorAll("h1, h2, .eyebrow, .story, .question, .option, .btn, .sub, .landing-heart, .photo-wrap");
+    gsap.fromTo(kids, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.045, delay: 0.08 });
+  }
+}
+
+function goTo(next){
+  const scene = app.querySelector(".scene");
+  if(scene && window.gsap){
+    gsap.to(scene, {
+      opacity: 0, y: -14, duration: 0.35, ease: "power1.in",
+      onComplete: () => { state = { ...state, ...next }; render(); }
+    });
+  } else {
+    state = { ...state, ...next };
+    render();
+  }
+}
+
+/* ---------- minimal confetti, no external deps ---------- */
+function launchConfetti(){
+  const canvas = document.createElement("canvas");
+  canvas.id = "confetti-canvas";
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const colors = ["#b5555c", "#c9a15a", "#f1e2d3", "#8f3f45"];
+  const particles = Array.from({length: 90}, () => ({
+    x: Math.random()*canvas.width,
+    y: -20 - Math.random()*canvas.height*0.4,
+    r: 4 + Math.random()*5,
+    c: colors[Math.floor(Math.random()*colors.length)],
+    vy: 2 + Math.random()*3,
+    vx: -1.5 + Math.random()*3,
+    rot: Math.random()*360,
+    vr: -6 + Math.random()*12
+  }));
+  let t = 0;
+  const duration = 210; // ~3.5s at 60fps
+  function frame(){
+    t++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = Math.max(0, 1 - t/duration);
+      ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*0.6);
+      ctx.restore();
+    });
+    if(t < duration){ requestAnimationFrame(frame); }
+    else { canvas.remove(); }
+  }
+  requestAnimationFrame(frame);
+}
+
+window.addEventListener("resize", () => {
+  const c = document.getElementById("confetti-canvas");
+  if(c){ c.width = innerWidth; c.height = innerHeight; }
+});
+
+buildHearts();
+render();
+</script>
+</body>
+</html>
