@@ -274,7 +274,8 @@ const TIMELINE = [
 const FINAL = {
   title: "5 Yıl.",
   text: "Bir sokak, bir akşam yemeği, bir “İrem’i Tanıyalım Günü”, sayısız Buca akşamı, iki emek dolu yıl ve şimdi birbirini tanıyan aileler… Hepsi seninle anlamlı oldu. İyi ki 3 Ağustos 2022’de biz olduk. 5 Eylül’e çok az kaldı. 5.yılımız kutlu olsun sevgilim. Seni her zaman seveceğim ve benimle böyle bir yolculukta olduğun için teşekkür ederim. Seni seviyorum, iyi ki varsın.",
-  photo: "images/final.jpg"
+  photo: "images/final.jpg",
+  link: { url: "https://www.youtube.com/watch?v=CGKbJgNAOXg&list=RDCGKbJgNAOXg&start_radio=1", label: "Özbi Yıldız Tozum ✨" }
 };
 
 /* ========================================================= */
@@ -375,6 +376,7 @@ function renderFinal(){
       <span class="fallback">💛</span>
     </div>
     <p class="story">${FINAL.text}</p>
+    ${FINAL.link ? `<a class="btn" href="${FINAL.link.url}" target="_blank" rel="noopener" style="text-decoration:none; display:inline-block; margin-bottom:14px;">${FINAL.link.label}</a>` : ""}
     <button class="btn ghost" id="restart-btn">Baştan izle</button>
   `;
   app.appendChild(el);
